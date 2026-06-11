@@ -1,0 +1,311 @@
+<Window x:Class="SafeClip.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SafeClip"
+        Width="1240"
+        Height="780"
+        MinWidth="980"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="{DynamicResource WindowBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Margin="14"
+                Padding="14"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Margin="8,8,8,2"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Text="SafeClip" />
+                    <TextBlock Margin="8,0,8,24"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Private by design" />
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Margin="8"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           FontSize="12"
+                           Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap" />
+
+                <StackPanel>
+                    <Button Margin="0,3" HorizontalContentAlignment="Left"
+                            Command="{Binding NavigateCommand}" CommandParameter="History" Content="History" />
+                    <Button Margin="0,3" HorizontalContentAlignment="Left"
+                            Command="{Binding NavigateCommand}" CommandParameter="Pinned" Content="Pinned" />
+                    <Button Margin="0,3" HorizontalContentAlignment="Left"
+                            Command="{Binding NavigateCommand}" CommandParameter="Risky" Content="Risky" />
+                    <Button Margin="0,3" HorizontalContentAlignment="Left"
+                            Command="{Binding NavigateCommand}" CommandParameter="URLs" Content="URLs" />
+                    <Separator Margin="0,14" Background="{DynamicResource BorderBrush}" />
+                    <Button Margin="0,3" HorizontalContentAlignment="Left"
+                            Command="{Binding NavigateCommand}" CommandParameter="Settings" Content="Settings" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1"
+              Margin="0,14,10,14"
+              Visibility="{Binding IsSettingsVisible, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+                <Border Margin="0,0,10,0"
+                        Background="{DynamicResource InputBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                    <TextBox BorderThickness="0"
+                             Background="Transparent"
+                             FontSize="14"
+                             ToolTip="Search clipboard history"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                </Border>
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding RiskFilters}"
+                          SelectedItem="{Binding SelectedRiskFilter}" />
+            </Grid>
+
+            <ListBox Grid.Row="1"
+                     ItemsSource="{Binding FilteredClips}"
+                     SelectedItem="{Binding SelectedClip}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Margin" Value="0,0,0,9" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14"
+                                Background="{DynamicResource CardBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Margin="0,0,8,0"
+                                            Padding="7,3"
+                                            CornerRadius="6"
+                                            Background="{Binding RiskLevel, Converter={StaticResource RiskBrushConverter}}">
+                                        <TextBlock Foreground="White"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Text="{Binding RiskDisplay}" />
+                                    </Border>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                               FontSize="12"
+                                               Text="{Binding TypeDisplay}" />
+                                    <TextBlock Margin="8,0,0,0"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                               FontSize="12"
+                                               Text="{Binding CreatedDisplay}" />
+                                </StackPanel>
+                                <TextBlock Grid.Row="1"
+                                           Margin="0,10,12,0"
+                                           MaxHeight="44"
+                                           FontSize="14"
+                                           Text="{Binding Preview}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Grid.Column="1"
+                                           Grid.RowSpan="2"
+                                           Margin="8,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentBrush}"
+                                           FontWeight="SemiBold"
+                                           Text="PIN"
+                                           Visibility="{Binding IsPinned, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Button Grid.Row="2"
+                    Margin="0,12,0,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding ClearUnpinnedCommand}"
+                    Content="Clear unpinned" />
+        </Grid>
+
+        <Border Grid.Column="2"
+                Margin="0,14,14,14"
+                Padding="18"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Visibility="{Binding IsSettingsVisible, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Preview" />
+                <ScrollViewer Grid.Row="1" Margin="0,16,0,14" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBox MinHeight="180"
+                                 IsReadOnly="True"
+                                 Text="{Binding SelectedClip.TextContent}"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 AcceptsReturn="True" />
+
+                        <StackPanel Margin="0,18,0,0"
+                                    Visibility="{Binding SelectedUrl, Converter={StaticResource NullToVisibilityConverter}}">
+                            <TextBlock FontWeight="SemiBold" Text="URL cleaner" />
+                            <TextBlock Margin="0,8,0,3"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       Text="Original" />
+                            <TextBox IsReadOnly="True" Text="{Binding SelectedUrl.OriginalUrl}" TextWrapping="Wrap" />
+                            <TextBlock Margin="0,10,0,3"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       Text="Cleaned" />
+                            <TextBox IsReadOnly="True" Text="{Binding SelectedUrl.CleanedUrl}" TextWrapping="Wrap" />
+                            <UniformGrid Margin="0,10,0,0" Columns="2">
+                                <Button Margin="0,0,5,0"
+                                        Command="{Binding CopyCleanedUrlCommand}"
+                                        Content="Copy cleaned URL"
+                                        IsEnabled="{Binding HasCleanedUrl}" />
+                                <Button Margin="5,0,0,0"
+                                        Command="{Binding CopyCleanedUrlCommand}"
+                                        Content="Replace clipboard"
+                                        IsEnabled="{Binding HasCleanedUrl}" />
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <ItemsControl Margin="0,18,0,0" ItemsSource="{Binding SelectedClip.RiskReasonList}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Margin="0,3"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                               Text="{Binding StringFormat=Reason: {0}}"
+                                               TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+                <UniformGrid Grid.Row="2" Columns="3">
+                    <Button Margin="0,0,5,0" Command="{Binding CopyCommand}" Content="Copy" />
+                    <Button Margin="5,0" Command="{Binding TogglePinCommand}" Content="Pin / Unpin" />
+                    <Button Margin="5,0,0,0" Command="{Binding DeleteCommand}" Content="Delete" />
+                </UniformGrid>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1"
+                      Grid.ColumnSpan="2"
+                      Margin="0,14,14,14"
+                      VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding IsSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border Padding="26"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="14">
+                <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                    <TextBlock FontSize="26" FontWeight="SemiBold" Text="Settings" />
+                    <TextBlock Margin="0,4,0,22"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="All settings and clipboard data stay on this PC." />
+
+                    <TextBlock Margin="0,8" FontSize="16" FontWeight="SemiBold" Text="Protection" />
+                    <CheckBox IsChecked="{Binding MonitoringEnabled}" Content="Monitor clipboard changes" />
+                    <CheckBox IsChecked="{Binding RiskWarningsEnabled}" Content="Show risk warnings" />
+                    <CheckBox IsChecked="{Binding UrlCleanerEnabled}" Content="Enable URL cleaner" />
+                    <CheckBox IsChecked="{Binding SensitiveDataProtectionEnabled}" Content="Ignore sensitive clipboard content" />
+                    <CheckBox IsChecked="{Binding StartWithWindows}" Content="Start with Windows" />
+
+                    <TextBlock Margin="0,22,0,8" FontSize="16" FontWeight="SemiBold" Text="Retention" />
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="180" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="Maximum history items" />
+                        <TextBox Grid.Column="1" Text="{Binding MaxHistoryItems, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Margin="0,14,0,0"
+                                   VerticalAlignment="Center" Text="Delete unpinned clips after days" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,14,0,0"
+                                 Text="{Binding AutoDeleteDays, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <TextBlock Margin="0,22,0,8" FontSize="16" FontWeight="SemiBold" Text="Appearance and hotkey" />
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="180" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="Theme" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" />
+                        <TextBlock Grid.Row="1" Margin="0,14,0,0"
+                                   VerticalAlignment="Center" Text="Quick overlay hotkey" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,14,8,0"
+                                  ItemsSource="{Binding HotkeyModifierOptions}"
+                                  SelectedItem="{Binding HotkeyModifiers}" />
+                        <ComboBox Grid.Row="1" Grid.Column="2" Margin="0,14,0,0"
+                                  ItemsSource="{Binding HotkeyKeyOptions}"
+                                  SelectedItem="{Binding HotkeyKey}" />
+                    </Grid>
+
+                    <StackPanel Margin="0,28,0,0" Orientation="Horizontal">
+                        <Button Margin="0,0,10,0"
+                                Background="{DynamicResource AccentBrush}"
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                Command="{Binding SaveSettingsCommand}"
+                                Content="Save settings" />
+                        <Button Command="{Binding ClearAllDataCommand}" Content="Clear all clipboard data" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Window>

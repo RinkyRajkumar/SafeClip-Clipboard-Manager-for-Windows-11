@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A0696E79-0900-4FEF-BDB2-C818616811A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SafeClip.App", "src\SafeClip.App\SafeClip.App.csproj", "{77837412-8757-4B3C-96FE-BC5F724BFAFD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{211B17EB-4550-487F-B5AC-0D1132072660}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SafeClip.Tests", "tests\SafeClip.Tests\SafeClip.Tests.csproj", "{193B002A-2B0D-4368-8CDB-6D3B5867A94D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77837412-8757-4B3C-96FE-BC5F724BFAFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77837412-8757-4B3C-96FE-BC5F724BFAFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77837412-8757-4B3C-96FE-BC5F724BFAFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77837412-8757-4B3C-96FE-BC5F724BFAFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{193B002A-2B0D-4368-8CDB-6D3B5867A94D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{193B002A-2B0D-4368-8CDB-6D3B5867A94D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{193B002A-2B0D-4368-8CDB-6D3B5867A94D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{193B002A-2B0D-4368-8CDB-6D3B5867A94D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{77837412-8757-4B3C-96FE-BC5F724BFAFD} = {A0696E79-0900-4FEF-BDB2-C818616811A3}
+		{193B002A-2B0D-4368-8CDB-6D3B5867A94D} = {211B17EB-4550-487F-B5AC-0D1132072660}
+	EndGlobalSection
+EndGlobal
